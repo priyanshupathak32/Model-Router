@@ -20,10 +20,10 @@ It classifies any incoming query into one of four task types, then dispatches it
 
 | Task Type | Model | Why |
 |-----------|-------|-----|
-| `coding` | `llama-3.3-70b-versatile` | Stronger reasoning for technical problems |
-| `creative` | `llama-3.1-8b-instant` | Fast and fluid for open-ended writing |
-| `factual` | `llama-3.1-8b-instant` | Quick retrieval, no heavy reasoning needed |
-| `long-doc` | `llama-3.3-70b-versatile` | Better comprehension for complex documents |
+| `coding` | `openai/gpt-oss-120b` | Stronger reasoning for technical problems |
+| `creative` | `openai/gpt-oss-20b` | Fast and fluid for open-ended writing |
+| `factual` | `openai/gpt-oss-20b` | Quick retrieval, no heavy reasoning needed |
+| `long-doc` | `openai/gpt-oss-120b` | Better comprehension for complex documents |
 
 Every request is logged with token counts and cost. The `/stats` endpoint shows a live cost breakdown by model — proving the savings in real time.
 
@@ -35,7 +35,7 @@ Every request is logged with token counts and cost. The `/stats` endpoint shows 
 User Query
     │
     ▼
-Classifier (llama-3.1-8b-instant, temp=0)
+Classifier (openai/gpt-oss-20b, temp=0)
     │   Categorises: coding / creative / factual / long-doc
     ▼
 Routing Table
@@ -91,7 +91,7 @@ Routes a query to the best model and returns the response.
 {
   "query": "How do I reverse a linked list in Python?",
   "category": "coding",
-  "model_used": "groq/llama-3.3-70b-versatile",
+  "model_used": "groq/openai/gpt-oss-120b",
   "reason": "Larger model for precise code tasks",
   "estimated_cost": "$0.00049344",
   "response": "..."
@@ -106,12 +106,12 @@ Returns live cost breakdown across all requests.
   "total_requests": 4,
   "total_cost_usd": 0.00089968,
   "by_model": {
-    "groq/llama-3.3-70b-versatile": {
+    "groq/openai/gpt-oss-120b": {
       "requests": 2,
       "total_cost_usd": 0.00086956,
       "total_tokens": 1124
     },
-    "groq/llama-3.1-8b-instant": {
+    "groq/openai/gpt-oss-20b": {
       "requests": 2,
       "total_cost_usd": 0.00003012,
       "total_tokens": 408
@@ -120,7 +120,7 @@ Returns live cost breakdown across all requests.
 }
 ```
 
-The 70b vs 8b cost difference in this example: **29x**. That's the router working.
+The 120b model costs roughly 2x the 20b model per token, so sending simple queries to the smaller model is where the savings come from.
 
 ---
 

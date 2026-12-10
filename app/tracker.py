@@ -3,10 +3,10 @@ import json
 import os
 from datetime import datetime
 
-# Groq public pricing (per 1M tokens, as of 2025)
+# Groq public pricing (per 1M tokens, check console.groq.com for current rates)
 MODEL_COSTS = {
-    "groq/llama-3.1-8b-instant": {"input": 0.05, "output": 0.08},
-    "groq/llama-3.3-70b-versatile": {"input": 0.59, "output": 0.79},
+    "groq/openai/gpt-oss-20b": {"input": 0.075, "output": 0.30},
+    "groq/openai/gpt-oss-120b": {"input": 0.15, "output": 0.60},
 }
 
 LOG_FILE = "usage_log.jsonl"  # JSON Lines — one record per line, easy to parse

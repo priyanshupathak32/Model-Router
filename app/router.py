@@ -6,10 +6,10 @@ from app.tracker import log_usage
 # The routing table -- this is the brain of the app. It maps categories to model configurations.
 
 ROUTING_TABLE = {
-    "coding":   {"model": "groq/llama-3.3-70b-versatile", "reason": "Larger model for precise code tasks"},
-    "creative": {"model": "groq/llama-3.1-8b-instant",    "reason": "Fast and fluid for creative writing"},
-    "factual":  {"model": "groq/llama-3.1-8b-instant",    "reason": "Quick factual retrieval, low cost"},
-    "long-doc": {"model": "groq/llama-3.3-70b-versatile", "reason": "Stronger comprehension for complex docs"},
+    "coding":   {"model": "groq/openai/gpt-oss-120b", "reason": "Larger model for precise code tasks"},
+    "creative": {"model": "groq/openai/gpt-oss-20b",    "reason": "Fast and fluid for creative writing"},
+    "factual":  {"model": "groq/openai/gpt-oss-20b",    "reason": "Quick factual retrieval, low cost"},
+    "long-doc": {"model": "groq/openai/gpt-oss-120b", "reason": "Stronger comprehension for complex docs"},
 }
 
 def route(query: str) -> dict:
@@ -24,7 +24,7 @@ def route(query: str) -> dict:
     response = completion(
         model=model,
         messages=[{"role": "user", "content": query}],
-        max_tokens=1000,
+        max_tokens=2000,
         temperature=0.7,
     )
 
