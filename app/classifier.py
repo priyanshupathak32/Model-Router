@@ -17,13 +17,13 @@ Query: {query}"""
 
 def classify_query(query: str) -> str:
     response = completion(
-        model="groq/llama-3.1-8b-instant",
+        model="groq/openai/gpt-oss-20b",
         messages=[{"role": "user", "content": CLASSIFIER_PROMPT.format(query=query)}],
-        max_tokens=10,
+        max_tokens=256,  # gpt-oss is a reasoning model; leave room for reasoning tokens
         temperature=0,
     )
 
-    category = response.choices[0].message.content.strip().lower()
+    category = (response.choices[0].message.content or "").strip().lower()
 
     valid = {
         "coding", "creative", "factual", "long-doc"
